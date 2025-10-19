@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}نمونه کارها - {{ personal_info.name }}{% endblock %}
+
+{% block content %}
+<!-- هدر صفحه -->
+<section class="bg-gradient-to-r from-purple-600 to-pink-700 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">نمونه کارها</h1>
+        <p class="text-xl opacity-90">پروژه‌ها و دستاوردهای من</p>
+    </div>
+</section>
+
+<!-- فیلتر و جستجو -->
+<section class="py-8 bg-white border-b">
+    <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div class="flex space-x-4 space-x-reverse">
+                <button class="px-4 py-2 bg-blue-600 text-white rounded-lg font-semibold">همه</button>
+                <button class="px-4 py-2 text-gray-600 hover:text-blue-600 transition">ویژه</button>
+                <button class="px-4 py-2 text-gray-600 hover:text-blue-600 transition">وب‌سایت</button>
+                <button class="px-4 py-2 text-gray-600 hover:text-blue-600 transition">اپلیکیشن</button>
+            </div>
+
+            <div class="relative">
+                <input type="text" placeholder="جستجو در پروژه‌ها..."
+                       class="pr-10 pl-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                <span class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400">🔍</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- لیست پروژه‌ها -->
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {% for project in projects %}
+            <div class="bg-white rounded-2xl shadow-md overflow-hidden hover:shadow-xl transition-all duration-300 group">
+                <!-- تصویر پروژه -->
+                <div class="relative overflow-hidden">
+                    {% if project.image %}
+                    <img src="{{ project.image.url }}" alt="{{ project.title }}"
+                         class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                    {% else %}
+                    <div class="w-full h-48 bg-gradient-to-r from-blue-400 to-purple-500 flex items-center justify-center">
+                        <span class="text-white text-4xl">🚀</span>
+                    </div>
+                    {% endif %}
+
+                    {% if project.featured %}
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm font-semibold">ویژه</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- overlay -->
+                    <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-300"></div>
+                </div>
+
+                <!-- محتوای پروژه -->
+                <div class="p-6">
+                    <h3 class="text-xl font-bold mb-3 group-hover:text-blue-600 transition">{{ project.title }}</h3>
+                    <p class="text-gray-600 mb-4 line-clamp-2">{{ project.short_description }}</p>
+
+                    <!-- تکنولوژی‌ها -->
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        {% for tech in project.technologies.split %}
+                        <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-sm border">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <!-- دکمه‌های اقدام -->
+                    <div class="flex justify-between items-center">
+                        <a href="{% url 'portfolio:project_detail' project.pk %}"
+                           class="text-blue-600 hover:text-blue-700 font-semibold flex items-center">
+                            مشاهده جزئیات
+                            <span class="mr-1 group-hover:translate-x-1 transition">→</span>
+                        </a>
+
+                        <div class="flex space-x-2 space-x-reverse">
+                            {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank"
+                               class="w-8 h-8 bg-gray-800 text-white rounded flex items-center justify-center hover:bg-gray-700 transition">
+                                <span class="text-sm">🐱</span>
+                            </a>
+                            {% endif %}
+
+                            {% if project.project_url %}
+                            <a href="{{ project.project_url }}" target="_blank"
+                               class="w-8 h-8 bg-blue-600 text-white rounded flex items-center justify-center hover:bg-blue-700 transition">
+                                <span class="text-sm">🌐</span>
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-span-3 text-center py-12">
+                <div class="text-6xl mb-4">📁</div>
+                <h3 class="text-2xl font-bold text-gray-600 mb-2">پروژه‌ای یافت نشد</h3>
+                <p class="text-gray-500">به زودی پروژه‌های جدید اضافه خواهند شد</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

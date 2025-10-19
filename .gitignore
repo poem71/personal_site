@@ -1,0 +1,27 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+
+# ===== Django =====
+*.log
+*.pot
+*.pyc
+*.mo
+*.sqlite3
+db.sqlite3
+/staticfiles/
+/media/
+/venv/
+/.venv/
+.env
+*.env
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.iml
+
+# ===== System files =====
+.DS_Store
+Thumbs.db

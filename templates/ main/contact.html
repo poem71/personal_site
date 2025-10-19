@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}تماس با من - {{ personal_info.name }}{% endblock %}
+
+{% block content %}
+<!-- هدر صفحه -->
+<section class="bg-gradient-to-r from-green-600 to-blue-700 text-white py-16">
+    <div class="container mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">تماس با من</h1>
+        <p class="text-xl opacity-90">برای همکاری و پروژه‌های جدید در ارتباط باشید</p>
+    </div>
+</section>
+
+<!-- بخش اصلی -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <!-- اطلاعات تماس -->
+            <div>
+                <h2 class="text-3xl font-bold mb-8">در تماس باشید</h2>
+
+                <div class="space-y-6">
+                    <!-- ایمیل -->
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center ml-4 flex-shrink-0">
+                            <span class="text-blue-600 text-xl">📧</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">ایمیل</h3>
+                            <p class="text-gray-600 text-lg">{{ personal_info.email }}</p>
+                            <p class="text-gray-500">معمولاً در کمتر از ۲۴ ساعت پاسخ می‌دم</p>
+                        </div>
+                    </div>
+
+                    <!-- تلفن -->
+                    {% if personal_info.phone %}
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center ml-4 flex-shrink-0">
+                            <span class="text-green-600 text-xl">📱</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-2">تلفن</h3>
+                            <p class="text-gray-600 text-lg">{{ personal_info.phone }}</p>
+                            <p class="text-gray-500">۹ صبح تا ۶ عصر در دسترسم</p>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- شبکه‌های اجتماعی -->
+                    <div class="flex items-start">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center ml-4 flex-shrink-0">
+                            <span class="text-purple-600 text-xl">🌐</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold mb-4">شبکه‌های اجتماعی</h3>
+                            <div class="flex space-x-4 space-x-reverse">
+                                {% if personal_info.github %}
+                                <a href="{{ personal_info.github }}" target="_blank"
+                                   class="w-12 h-12 bg-gray-800 text-white rounded-lg flex items-center justify-center hover:bg-gray-700 transition">
+                                    <span class="text-lg">🐱</span>
+                                </a>
+                                {% endif %}
+
+                                {% if personal_info.linkedin %}
+                                <a href="{{ personal_info.linkedin }}" target="_blank"
+                                   class="w-12 h-12 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition">
+                                    <span class="text-lg">💼</span>
+                                </a>
+                                {% endif %}
+
+                                {% if personal_info.telegram %}
+                                <a href="{{ personal_info.telegram }}" target="_blank"
+                                   class="w-12 h-12 bg-blue-400 text-white rounded-lg flex items-center justify-center hover:bg-blue-500 transition">
+                                    <span class="text-lg">✈️</span>
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- فرم تماس -->
+            <div class="bg-gray-50 p-8 rounded-2xl">
+                <h3 class="text-2xl font-bold mb-6">پیام بفرستید</h3>
+
+                <form class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">نام شما</label>
+                        <input type="text" id="name" name="name"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">ایمیل</label>
+                        <input type="email" id="email" name="email"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">موضوع</label>
+                        <input type="text" id="subject" name="subject"
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                    </div>
+
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700 mb-2">پیام</label>
+                        <textarea id="message" name="message" rows="5"
+                                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full bg-blue-600 text-white py-3 px-6 rounded-lg font-semibold hover:bg-blue-700 transition">
+                        ارسال پیام
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

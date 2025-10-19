@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ post.title }} - بلاگ{% endblock %}
+
+{% block content %}
+<!-- هدر صفحه -->
+<section class="bg-gradient-to-r from-green-600 to-blue-700 text-white py-16">
+    <div class="container mx-auto px-4">
+        <div class="flex justify-between items-center mb-6">
+            <a href="{% url 'blog:post_list' %}" class="text-white/80 hover:text-white transition flex items-center">
+                ← بازگشت به بلاگ
+            </a>
+
+            <div class="flex items-center text-white/80">
+                <span>{{ post.created_at|date:"Y/m/d" }}</span>
+                <span class="mx-2">•</span>
+                <span>۵ دقیقه مطالعه</span>
+            </div>
+        </div>
+
+        <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">{{ post.title }}</h1>
+        <p class="text-xl opacity-90 max-w-3xl">{{ post.excerpt }}</p>
+    </div>
+</section>
+
+<!-- محتوای اصلی -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-12">
+            <!-- سایدبار -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24 space-y-6">
+                    <!-- فهرست مطالب -->
+                    <div class="bg-gray-50 rounded-2xl p-6">
+                        <h3 class="font-semibold text-gray-700 mb-4">فهرست مطالب</h3>
+                        <div class="space-y-2 text-sm">
+                            <a href="#section1" class="block text-gray-600 hover:text-blue-600 transition py-1">مقدمه</a>
+                            <a href="#section2" class="block text-gray-600 hover:text-blue-600 transition py-1">نصب و راه‌اندازی</a>
+                            <a href="#section3" class="block text-gray-600 hover:text-blue-600 transition py-1">پیاده‌سازی</a>
+                            <a href="#section4" class="block text-gray-600 hover:text-blue-600 transition py-1">نتیجه‌گیری</a>
+                        </div>
+                    </div>
+
+                    <!-- اشتراک گذاری -->
+                    <div class="bg-gray-50 rounded-2xl p-6">
+                        <h3 class="font-semibold text-gray-700 mb-4">اشتراک گذاری</h3>
+                        <div class="flex space-x-3 space-x-reverse">
+                            <button class="w-10 h-10 bg-blue-600 text-white rounded-lg flex items-center justify-center hover:bg-blue-700 transition">
+                                <span class="text-sm">f</span>
+                            </button>
+                            <button class="w-10 h-10 bg-blue-400 text-white rounded-lg flex items-center justify-center hover:bg-blue-500 transition">
+                                <span class="text-sm">t</span>
+                            </button>
+                            <button class="w-10 h-10 bg-gray-800 text-white rounded-lg flex items-center justify-center hover:bg-gray-700 transition">
+                                <span class="text-sm">in</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- محتوای مقاله -->
+            <div class="lg:col-span-3">
+                <article class="prose prose-lg max-w-none">
+                    <!-- تصویر شاخص -->
+                    {% if post.image %}
+                    <div class="mb-8 rounded-2xl overflow-hidden">
+                        <img src="{{ post.image.url }}" alt="{{ post.title }}" class="w-full rounded-2xl">
+                    </div>
+                    {% endif %}
+
+                    <!-- محتوای مقاله -->
+                    <div class="content">
+                        {{ post.content|linebreaks }}
+                    </div>
+
+                    <!-- تگ‌ها -->
+                    <div class="flex flex-wrap gap-2 mt-8 pt-8 border-t">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-lg text-sm">Django</span>
+                        <span class="bg-green-100 text-green-600 px-3 py-1 rounded-lg text-sm">Python</span>
+                        <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-lg text-sm">Web Development</span>
+                    </div>
+                </article>
+
+                <!-- نویسنده -->
+                <div class="mt-12 pt-8 border-t">
+                    <div class="flex items-center">
+                        {% if personal_info.avatar %}
+                        <img src="{{ personal_info.avatar.url }}" alt="{{ personal_info.name }}"
+                             class="w-16 h-16 rounded-full ml-4">
+                        {% endif %}
+                        <div>
+                            <h4 class="font-semibold text-lg">{{ personal_info.name }}</h4>
+                            <p class="text-gray-600">{{ personal_info.title }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- نظرات -->
+                <div class="mt-12 pt-8 border-t">
+                    <h3 class="text-2xl font-bold mb-6">نظرات (۵)</h3>
+
+                    <div class="space-y-6">
+                        <!-- نظر نمونه -->
+                        <div class="bg-gray-50 rounded-2xl p-6">
+                            <div class="flex justify-between items-center mb-4">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center ml-3">
+                                        <span class="text-blue-600">👤</span>
+                                    </div>
+                                    <div>
+                                        <h5 class="font-semibold">علی محمدی</h5>
+                                        <p class="text-sm text-gray-500">۲ روز پیش</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700">مقاله بسیار عالی و کاربردی بود. ممنون از توضیحات دقیقتون</p>
+                        </div>
+
+                        <!-- فرم نظر -->
+                        <div class="bg-white border rounded-2xl p-6">
+                            <h4 class="font-semibold text-lg mb-4">ثبت نظر</h4>
+                            <form class="space-y-4">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <input type="text" placeholder="نام شما"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                    <input type="email" placeholder="ایمیل"
+                                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                </div>
+                                <textarea placeholder="نظر شما..." rows="4"
+                                          class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition"></textarea>
+                                <button type="submit"
+                                        class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition">
+                                    ارسال نظر
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- مقالات مرتبط -->
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12">مقالات مرتبط</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- اینجا می‌تونی مقالات مرتبط رو نمایش بدی -->
+            <div class="text-center text-gray-500 py-8">
+                <p>مقالات مرتبط به زودی اضافه خواهند شد</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
